@@ -10,12 +10,13 @@
     <meta name="author" content="">
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('image/logo.png') }}">
-    <title>percobaan</title>
+    <title>R-CAR</title>
     <!-- Custom CSS -->
     <link rel="stylesheet" type="text/css" href="{{ asset('backend/extra-libs/multicheck/multicheck.css') }}">
     <link href="{{ asset('backend/libs/datatables.net-bs4/css/dataTables.bootstrap4.css') }}" rel="stylesheet">
     <link href="{{ asset('backend/dist/css/style.min.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    
 
 
     <!-- Load jQuery -->
@@ -60,16 +61,11 @@
                     <!-- ============================================================== -->
                     <a class="navbar-brand" href="index.html">
                         <!-- Logo icon -->
-                        {{-- <b class="logo-icon p-l-10"> --}}
-                            <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
-                            <!-- Dark Logo icon -->
-                            {{-- <img src="{{ asset('image/icon_univ_bsi.png') }}" alt="homepage" class="light-logo"/>
-                        </b> --}}
                         <!--End Logo icon -->
                          <!-- Logo text -->
                         <span class="logo-text">
                              <!-- dark Logo text -->
-                             <img src="{{ asset('image/logo-text.png') }}" alt="homepage" class="light-logo" sizes="16x16" />
+                             <img src="{{ asset('image/logotext.png') }}" alt="homepage" class="light-logo" sizes="16x16" />
                              {{-- <p></p>
                              <h1>R-car Admin</h1> --}}
                             
@@ -330,17 +326,6 @@
             }
         }
     </script>
-
-    {{-- ckeditor.js --}}
-    {{-- <script src="{{ asset('ckeditor/ckeditor.js') }}"></script> 
-
-    <script>
-        ClassicEditor
-            .create(document.querySelector('#ckeditor')) // pastikan id #ckeditor ada di HTML
-            .catch(error => {
-                console.error(error);
-            });
-    </script> --}}
 
     @yield('scripts')
     

@@ -16,14 +16,14 @@ return new class extends Migration
             $table->unsignedBigInteger('merk_id'); //Foreign key ke tabel merk
             $table->unsignedBigInteger('user_id'); //Foreign key ke tabel user
             $table->string('nopolisi'); 
-            $table->boolean('status'); 
+            $table->boolean('status')->default(1); 
             $table->string('jenis_mobil'); 
+            $table->text('detail');
             $table->double('total_denda'); 
             $table->double('harga'); 
             $table->string('foto'); // Thumbnail image 
             $table->timestamps(); 
             $table->foreign('merk_id')->references('merk_id')->on('merk'); 
-            $table->foreign('user_id')->references('user_id')->on('user'); 
         });
     }
 

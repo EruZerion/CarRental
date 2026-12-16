@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('penyewaan', function (Blueprint $table) {
             $table->id('penyewaan_id'); // Primary key untuk tabel penyewaan
             // Menambahkan foreign key untuk user_id, mobil_id, dan penyewa_id
-            $table->foreignId('user_id')->constrained('user', 'user_id')->onDelete('cascade');
+            $table->foreignId('user_id')->constrained('user', 'id')->onDelete('cascade');
             $table->foreignId('mobil_id')->constrained('mobil', 'mobil_id')->onDelete('cascade');
             $table->foreignId('penyewa_id')->constrained('penyewa', 'penyewa_id')->onDelete('cascade');
             $table->date('sewa'); // Tanggal sewa

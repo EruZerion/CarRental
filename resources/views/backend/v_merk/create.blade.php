@@ -1,4 +1,4 @@
-@extends('backend.v_layouts.app') 
+@extends('backend.v_layouts.kai') 
 @section('content') 
 <!-- contentAwal --> 
  

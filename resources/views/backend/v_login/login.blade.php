@@ -10,7 +10,7 @@
     <meta name="author" content="">
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('image/logo.jpg') }}">
-    <title>percobaan</title>
+    <title>R-CAR</title>
     <!-- Custom CSS -->
     <link href="{{ asset('backend/dist/css/style.min.css') }}" rel="stylesheet">
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -38,11 +38,15 @@
         <!-- ============================================================== -->
         <!-- Login box.scss -->
         <!-- ============================================================== -->
+        
         <div class="auth-wrapper d-flex no-block justify-content-center align-items-center">
+            <div class="gambar-login">
+                <img src="{{ asset('backend/images/gambar-login.png') }}" sizes="900x1000"  width="93%" alt="">
+            </div>
             <div class="auth-box border-top border-secondary">
                 <div id="loginform">
                     <div class="text-center">
-                        <img src="{{ asset('backend/images/logo1.png') }}" alt="logo">
+                        <img src="{{ asset('backend/images/logo1.png') }}"  alt="logo">
                     </div>
                     <div class="dashboard"><h1>Masuk Ke Dasboard</h1></div>
                     <!-- Form -->
@@ -75,12 +79,12 @@
                                         @enderror
                                     </div>
                                     <div class="password">
-                                        <span>Password</span></div>
+                                        <span>Kata Sandi</span></div>
                                 <div class="input-group mb-3">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text bg-warning text-white" id="basic-addon2"><i class="ti-pencil"></i></span>
                                     </div>
-                                    <input type="password" name="password" class="form-control form-control-lg @error('password') is-invalid @enderror" placeholder="Masukkan Password" aria-label="Password" aria-describedby="basic-addon1">
+                                    <input type="password" name="password" class="form-control form-control-lg @error('password') is-invalid @enderror" placeholder="Masukkan Kata Sandi" aria-label="Password" aria-describedby="basic-addon1">
                                     @error('password')
                                     <span class="invalid-feedback alert-danger" role="alert">
                                     {{$message}}
@@ -90,13 +94,13 @@
                             </div>
                         </div>
                         <div class="lupa">
-                            <button class="btn btn-info" id="to-recover" type="button"><i class="fa fa-lock m-r-5"></i> Lost password?</button>
+                            <button class="btn btn-info" id="to-recover" type="button"><i class="fa fa-lock m-r-5"></i> Lupa Kata Sandi?</button>
                         </div>
                         <div class="row border-top border-secondary">
                             <div class="col-12">
                                 <div class="form-group">
                                     <div class="p-t-20">
-                                        <button class="btn btn-success float-right" type="submit">Login</button>
+                                        <button class="btn btn-success float-right" type="submit">Masuk</button>
                                     </div>
                                 </div>
                             </div>

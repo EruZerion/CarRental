@@ -1,4 +1,4 @@
-@extends('backend.v_layouts.app') 
+@extends('backend.v_layouts.kai') 
 @section('content') 
 <!-- contentAwal -->
 <div class="container-fluid">
@@ -93,7 +93,7 @@
                             </div>
 
                             <!-- Foto KTP -->
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Foto Identitas</label>
                                     <img class="foto-preview">

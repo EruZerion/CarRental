@@ -166,73 +166,73 @@ class PenyewaController extends Controller
     /**
      * Update the specified resource in storage.
      */
+        /**
+     * Update the specified resource in storage.
+     */
     public function update(Request $request, string $id)
     {
-        //ddd($request); 
-        $penyewa = Penyewa::findOrFail($id); 
-        $rules = [ 
-           'nama' => 'required|string|max:255',
-            'email' => 'required|email|unique:penyewa,email',
+        $penyewa = Penyewa::findOrFail($id);
+
+        // PERBAIKAN: Menambahkan nama kolom primary key ('penyewa_id') di akhir aturan 'unique'.
+        $rules = [
+            'nama' => 'required|string|max:255',
+            'email' => 'required|email|unique:penyewa,email,' . $penyewa->penyewa_id . ',penyewa_id',
             'telepon' => 'required|string|max:20',
             'alamat' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
-            'nomor_identitas' => 'required|string|max:50|unique:penyewa,nomor_identitas',
-            'foto' => 'required|image|mimes:jpeg,jpg,png,gif|file|max:1024', 
-        ]; $messages = [ 
-            'foto.image' => 'Format gambar gunakan file dengan ekstensi jpeg, jpg, png, atau gif.', 
-            'foto.max' => 'Ukuran file gambar Maksimal adalah 1024 KB.' 
-        ]; 
-        $validatedData = $request->all(); 
-        // $validatedData['user_id'] = auth()->id(); 
-        $validatedData = $request->validate($rules, $messages); 
- 
-        if ($request->file('foto')) { 
-            //hapus gambar lama 
-            if ($penyewa->foto) { 
-                $oldImagePath = public_path('storage/img-foto/') . $penyewa->foto; 
-                if (file_exists($oldImagePath)) { 
-                    unlink($oldImagePath); 
-                } 
-                $oldThumbnailLg = public_path('storage/img-foto/') . 'thumb_lg_' . $penyewa->foto; 
-                if (file_exists($oldThumbnailLg)) { 
-                    unlink($oldThumbnailLg); 
-                } 
-                $oldThumbnailMd = public_path('storage/img-foto/') . 'thumb_md_' . $penyewa->foto; 
-                if (file_exists($oldThumbnailMd)) { 
-                    unlink($oldThumbnailMd); 
-                } 
-                $oldThumbnailSm = public_path('storage/img-foto/') . 'thumb_sm_' . $penyewa->foto; 
-                if (file_exists($oldThumbnailSm)) { 
-                    unlink($oldThumbnailSm); 
-                } 
-            } 
-            $file = $request->file('foto'); 
-            $extension = $file->getClientOriginalExtension(); 
-            $originalFileName = date('YmdHis') . '_' . uniqid() . '.' . $extension; 
-            $directory = 'storage/img-foto/'; 
- 
-            // Simpan gambar asli 
-            $fileName = ImageHelper::uploadAndResize($file, $directory, $originalFileName); 
-            $validatedData['foto'] = $fileName; 
- 
-            // create thumbnail 1 (lg) 
-            $thumbnailLg = 'thumb_lg_' . $originalFileName; 
-            ImageHelper::uploadAndResize($file, $directory, $thumbnailLg, 800, null);
-              // create thumbnail 2 (md) 
-           $thumbnailMd = 'thumb_md_' . $originalFileName; 
-           ImageHelper::uploadAndResize($file, $directory, $thumbnailMd, 500, 519); 
+            'nomor_identitas' => 'required|string|max:50|unique:penyewa,nomor_identitas,' . $penyewa->penyewa_id . ',penyewa_id',
+            'foto' => 'nullable|image|mimes:jpeg,jpg,png,gif|max:1024',
+        ];
+        
+        $messages = [
+            'foto.image' => 'Format gambar gunakan file dengan ekstensi jpeg, jpg, png, atau gif.',
+            'foto.max' => 'Ukuran file gambar Maksimal adalah 1024 KB.'
+        ];
 
-           // create thumbnail 3 (sm) 
-           $thumbnailSm = 'thumb_sm_' . $originalFileName; 
-           ImageHelper::uploadAndResize($file, $directory, $thumbnailSm, 100, 110); 
+        $validatedData = $request->validate($rules, $messages);
 
-           // Simpan nama file asli di database 
-           $validatedData['foto'] = $originalFileName; 
-       } 
+        // Cek jika ada file foto baru yang diunggah
+        if ($request->file('foto')) {
+            // Hapus gambar lama
+            if ($penyewa->foto) {
+                $oldImagePath = public_path('storage/img-foto/') . $penyewa->foto;
+                if (file_exists($oldImagePath)) {
+                    unlink($oldImagePath);
+                }
+                $oldThumbnailLg = public_path('storage/img-foto/') . 'thumb_lg_' . $penyewa->foto;
+                if (file_exists($oldThumbnailLg)) {
+                    unlink($oldThumbnailLg);
+                }
+                $oldThumbnailMd = public_path('storage/img-foto/') . 'thumb_md_' . $penyewa->foto;
+                if (file_exists($oldThumbnailMd)) {
+                    unlink($oldThumbnailMd);
+                }
+                $oldThumbnailSm = public_path('storage/img-foto/') . 'thumb_sm_' . $penyewa->foto;
+                if (file_exists($oldThumbnailSm)) {
+                    unlink($oldThumbnailSm);
+                }
+            }
 
-       $penyewa->update($validatedData); 
-       return redirect()->route('backend.penyewa.index')->with('success', 'Data berhasil diperbaharui'); 
-   }
+            // Simpan gambar baru
+            $file = $request->file('foto');
+            $extension = $file->getClientOriginalExtension();
+            $originalFileName = date('YmdHis') . '_' . uniqid() . '.' . $extension;
+            $directory = 'storage/img-foto/';
+
+            // Simpan gambar asli dan thumbnail
+            ImageHelper::uploadAndResize($file, $directory, $originalFileName);
+            ImageHelper::uploadAndResize($file, $directory, 'thumb_lg_' . $originalFileName, 800, null);
+            ImageHelper::uploadAndResize($file, $directory, 'thumb_md_' . $originalFileName, 500, 519);
+            ImageHelper::uploadAndResize($file, 'storage/img-foto/', 'thumb_sm_' . $originalFileName, 100, 110);
+
+            $validatedData['foto'] = $originalFileName;
+        }
+
+        $penyewa->update($validatedData);
+
+        return redirect()->route('backend.penyewa.index')->with('success', 'Data berhasil diperbaharui');
+    }
+
 
     /**
      * Remove the specified resource from storage.

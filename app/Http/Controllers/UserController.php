@@ -88,7 +88,7 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         return view('backend.v_user.edit', [
-            'judul' => 'Ubah User',
+            'judul' => 'Ubah User Admin',
             'edit' => $user
         ]);
     }
@@ -178,7 +178,7 @@ class UserController extends Controller
         // dd($tanggalAwal, $tanggalAkhir);
  
         $query =  User::whereBetween('created_at', [$tanggalAwal, $tanggalAkhir]) 
-            ->orderBy('user_id', 'asc'); 
+            ->orderBy('id', 'asc'); 
  
         $user = $query->get();
         // dd($user); 

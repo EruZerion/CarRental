@@ -1,4 +1,4 @@
-@extends('backend.v_layouts.app') 
+@extends('backend.v_layouts.kai') 
 @section('content') 
 <!-- contentAwal --> 
 <div class="container-fluid"> 
@@ -11,22 +11,26 @@
                     <div class="card-body"> 
                         <h4 class="card-title"> {{$judul}} </h4> 
                         <div class="row"> 
+
                             <div class="col-md-4"> 
                                 <div class="form-group"> 
                                     <label>User</label> 
-                                    <select class="form-control @error('user') is-invalid @enderror" name="user_id" id="user_id"> 
+                                    <select class="form-control @error('user') is-invalid @enderror" name="id" id="id"> 
                                         <option value="" selected>--Pilih user--</option> 
                                         @foreach ($user as $k) 
-                                        <option value="{{ $k->user_id }}" {{ old('user_id', $edit->user_id) == $k->user_id ? 'selected' : '' }}> {{ $k->nama }} </option> 
+                                        <option value="{{ $k->id }}" {{ old('id', $edit->id) == $k->id ? 'selected' : '' }}> {{ $k->nama }} </option> 
                                         @endforeach 
                                     </select> 
-                                    @error('user_id') 
+                                    @error('id') 
                                     <span class="invalid-feedback alert-danger" role="alert"> 
                                         {{ $message }} 
                                     </span> 
                                     @enderror 
-                                </div> 
+                                </div>
+                                </div>
 
+
+                                <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Penyewa</label> 
                                     <select class="form-control @error('penyewa') is-invalid @enderror" name="penyewa_id" id="penyewa_id"> 
@@ -41,7 +45,9 @@
                                     </span> 
                                     @enderror 
                                 </div>
+                                </div>
 
+                                <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Jenis Mobil</label> 
                                     <select class="form-control @error('mobil') is-invalid @enderror" name="mobil_id" id="mobil_id">
@@ -59,8 +65,10 @@
                                     </span> 
                                     @enderror 
                                 </div> 
+                                </div> 
 
                                 <!-- Tanggal Sewa -->
+                                <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Tanggal Sewa</label> 
                                     <input type="date" name="sewa" id="sewa" class="form-control @error('sewa') is-invalid @enderror" placeholder="Masukkan Tanggal Sewa" oninput="calculateHarga()"> 
@@ -70,8 +78,10 @@
                                     </span> 
                                     @enderror 
                                 </div>
+                                </div>
 
                                 <!-- Tanggal Kembali -->
+                                <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Tanggal Kembali</label> 
                                     <input type="date" name="kembali" id="kembali" class="form-control @error('kembali') is-invalid @enderror"
@@ -82,25 +92,33 @@
                                     </span> 
                                     @enderror 
                                 </div>
+                                </div>
 
+                                <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Harga Sewa</label> 
                                     <input type="text" id="harga_sewa" class="form-control" value="{{$edit->harga}}" readonly>
+                                </div>
                                 </div>
                                 
                                 @php
                                     $keterlambatan = $edit->total_denda / $edit->mobil->total_denda
                                 @endphp
+                                <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Denda Harian</label> 
                                     <input type="text" id="total_denda" class="form-control" value="{{$edit->mobil->total_denda}}" readonly>
                                 </div>
+                                </div>
 
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="">Jumlah Hari Keterlambatan</label>
                                     <input type="numerik" id="hari_terlambat" name="hari_terlambat" class="form-control" value="{{ $keterlambatan }}">
                                 </div>
+                            </div>
 
+                            <div class="col-md-4">
                                 <div class="form-group"> 
                                     <label>Nomor Polisi</label> 
                                     <input type="text" id="no_polisi" class="form-control" value="{{$edit->mobil->nopolisi}}" readonly>
@@ -113,12 +131,16 @@
                                     <label>Total Harga</label>
                                     <input type="text" name="total_harga" id="total_harga" class="form-control" value="{{ old('total_harga', $totalHarga) }}" readonly>
                                 </div>
+                            </div>
 
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Total Denda</label>
                                     <input type="text" name="denda" id="denda" class="form-control" value="{{ old('denda', $edit->total_denda) }}" readonly>
                                 </div>
+                            </div>
 
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Total Harga + Denda</label>
                                     <input type="text" name="total_harga_denda" id="total_harga_denda" class="form-control" value="{{ $totalHarga + $edit->total_denda }}" readonly>

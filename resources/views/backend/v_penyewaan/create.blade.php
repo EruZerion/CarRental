@@ -1,4 +1,4 @@
-@extends('backend.v_layouts.app') 
+@extends('backend.v_layouts.kai') 
 @section('content') 
 <div class="container-fluid"> 
     <div class="row"> 
@@ -9,110 +9,136 @@
                     <div class="card-body"> 
                         <h4 class="card-title"> {{$judul}} </h4> 
                         <div class="row"> 
+
                             <div class="col-md-4"> 
                                 <!-- User -->
                                 <div class="form-group"> 
                                     <label>User</label> 
-                                    <select class="form-control @error('user') is-invalid @enderror" name="user_id" id="user_id"> 
+                                    <select class="form-control @error('user') is-invalid @enderror" name="id" id="id"> 
                                         <option value="" selected>--Pilih user--</option> 
                                         @foreach ($user as $k) 
-                                            <option value="{{ $k->user_id }}"> {{ $k->nama }} </option> 
+                                            <option value="{{ $k->id }}"> {{ $k->nama }} </option> 
                                         @endforeach 
                                     </select> 
-                                    @error('user_id') 
+                                    @error('id') 
                                     <span class="invalid-feedback alert-danger" role="alert"> 
                                         {{ $message }} 
                                     </span> 
                                     @enderror 
                                 </div> 
+                                </div> 
 
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="">Jumlah Hari Keterlambatan</label>
+                                        <input type="numerik" id="hari_terlambat" name="hari_terlambat" class="form-control" value="0">
+                                    </div>
+                                    </div>
+
+                               
+
+                                <div class="col-md-4">
+                                    <div class="form-group"> 
+                                        <label>Harga Sewa</label> 
+                                        <input type="text" id="harga_sewa" class="form-control" readonly>
+                                    </div>
+                                    </div>
+                               
                                 <!-- Penyewa -->
-                                <div class="form-group"> 
-                                    <label>Penyewa</label> 
-                                    <select class="form-control @error('penyewa') is-invalid @enderror" name="penyewa_id" id="penyewa_id"> 
-                                        <option value="" selected>--Pilih Penyewa--</option> 
-                                        @foreach ($penyewa as $k) 
-                                            <option value="{{ $k->penyewa_id }}"> {{ $k->nama }} </option> 
-                                        @endforeach 
-                                    </select> 
-                                    @error('penyewa_id') 
-                                    <span class="invalid-feedback alert-danger" role="alert"> 
-                                        {{ $message }} 
-                                    </span> 
-                                    @enderror 
-                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group"> 
+                                        <label>Penyewa</label> 
+                                        <select class="form-control @error('penyewa') is-invalid @enderror" name="penyewa_id" id="penyewa_id"> 
+                                            <option value="" selected>--Pilih Penyewa--</option> 
+                                            @foreach ($penyewa as $k) 
+                                                <option value="{{ $k->penyewa_id }}"> {{ $k->nama }} </option> 
+                                            @endforeach 
+                                        </select> 
+                                        @error('penyewa_id') 
+                                        <span class="invalid-feedback alert-danger" role="alert"> 
+                                            {{ $message }} 
+                                        </span> 
+                                        @enderror 
+                                    </div>
+                                    </div>
+                                 <!-- Tanggal Sewa -->
+                                 <div class="col-md-4">
+                                    <div class="form-group"> 
+                                        <label>Tanggal Sewa</label> 
+                                        <input type="date" name="sewa" id="sewa" class="form-control @error('sewa') is-invalid @enderror" placeholder="Masukkan Tanggal Sewa"> 
+                                        @error('sewa') 
+                                        <span class="invalid-feedback alert-danger" role="alert"> 
+                                            {{ $message }} 
+                                        </span> 
+                                        @enderror 
+                                    </div>
+                                    </div>
+                                    
 
-                                <!-- Jenis Mobil -->
-                                <div class="form-group"> 
-                                    <label>Jenis Mobil</label> 
-                                    <select class="form-control @error('mobil') is-invalid @enderror" name="mobil_id" id="mobil_id"> 
-                                        <option value="" selected>--Pilih Jenis Mobil--</option> 
-                                        @foreach ($mobil as $k) 
-                                            <option value="{{ $k->mobil_id }}"
-                                                data-harga="{{ $k->harga }}"
-                                                data-nomor_polisi="{{ $k->nopolisi }}"
-                                                data-total_denda="{{ $k->total_denda }}"
-                                                > {{ $k->jenis_mobil }} </option> 
-                                        @endforeach 
-                                    </select> 
-                                    @error('mobil_id') 
-                                    <span class="invalid-feedback alert-danger" role="alert"> 
-                                        {{ $message }} 
-                                    </span> 
-                                    @enderror 
-                                </div>
-
-                                <!-- No Polisi -->
-                                <div class="form-group"> 
-                                    <label>No Polisi</label> 
-                                    <input type="text" id="no_polisi" class="form-control" readonly>
-                                </div>
-
-                                <!-- Tanggal Sewa -->
-                                <div class="form-group"> 
-                                    <label>Tanggal Sewa</label> 
-                                    <input type="date" name="sewa" id="sewa" class="form-control @error('sewa') is-invalid @enderror" placeholder="Masukkan Tanggal Sewa"> 
-                                    @error('sewa') 
-                                    <span class="invalid-feedback alert-danger" role="alert"> 
-                                        {{ $message }} 
-                                    </span> 
-                                    @enderror 
-                                </div>
-
-                                <!-- Tanggal Kembali -->
-                                <div class="form-group"> 
-                                    <label>Tanggal Kembali</label> 
-                                    <input type="date" name="kembali" id="kembali" class="form-control @error('kembali') is-invalid @enderror" placeholder="Masukkan Tanggal Kembali"> 
-                                    @error('kembali') 
-                                    <span class="invalid-feedback alert-danger" role="alert"> 
-                                        {{ $message }} 
-                                    </span> 
-                                    @enderror 
-                                </div>
-
-                                <div class="form-group">
-                                    <label for="">Jumlah Hari Keterlambatan</label>
-                                    <input type="numerik" id="hari_terlambat" name="hari_terlambat" class="form-control" value="0">
-                                </div>
-
-                                <div class="form-group"> 
-                                    <label>Harga Sewa</label> 
-                                    <input type="text" id="harga_sewa" class="form-control" readonly>
-                                </div>
-                                <div class="form-group"> 
-                                    <label>Denda Harian</label> 
-                                    <input type="text" id="total_denda" class="form-control" readonly>
-                                </div>
-
-                                <div class="form-group"> 
-                                    <button class="btn btn-sm btn-secondary check-all">Check</button>
-                                </div>
-
-                                <!-- Total Harga Sewa -->
+                               <!-- Total Harga Sewa -->
+                               <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Total Harga Sewa</label>
                                     <input type="text" id="total_harga" class="form-control" readonly>
                                 </div>
+                                </div>
+
+                                <!-- Jenis Mobil -->
+                                <div class="col-md-4">
+                                    <div class="form-group"> 
+                                        <label>Jenis Mobil</label> 
+                                        <select class="form-control @error('mobil') is-invalid @enderror" name="mobil_id" id="mobil_id"> 
+                                            <option value="" selected>--Pilih Jenis Mobil--</option> 
+                                            @foreach ($mobil as $k) 
+                                                <option value="{{ $k->mobil_id }}"
+                                                    data-harga="{{ $k->harga }}"
+                                                    data-nomor_polisi="{{ $k->nopolisi }}"
+                                                    data-total_denda="{{ $k->total_denda }}"
+                                                    > {{ $k->jenis_mobil }} </option> 
+                                            @endforeach 
+                                        </select> 
+                                        @error('mobil_id') 
+                                        <span class="invalid-feedback alert-danger" role="alert"> 
+                                            {{ $message }} 
+                                        </span> 
+                                        @enderror 
+                                    </div>
+                                    </div>
+ 
+                                <!-- Tanggal Kembali -->
+<div class="col-md-4">
+    <div class="form-group"> 
+        <label>Tanggal Kembali</label> 
+        <input type="date" name="kembali" id="kembali" class="form-control @error('kembali') is-invalid @enderror" placeholder="Masukkan Tanggal Kembali"> 
+        @error('kembali') 
+        <span class="invalid-feedback alert-danger" role="alert"> 
+            {{ $message }} 
+        </span> 
+        @enderror 
+    </div>
+    </div>                                   
+
+                                <div class="col-md-4">
+                                <div class="form-group"> 
+                                    <label>Denda Harian</label> 
+                                    <input type="text" id="total_denda" class="form-control" readonly>
+                                </div>
+                                </div>
+                                <!-- No Polisi -->
+                                <div class="col-md-4">
+                                    <div class="form-group"> 
+                                        <label>No Polisi</label> 
+                                        <input type="text" id="no_polisi" class="form-control" readonly>
+                                    </div>
+                                    </div>
+                               
+                              
+                                    <div class="col-md-4">
+                                        <div class="form-group"> 
+                                            <button class="btn btn-sm btn-secondary check-all">Check</button>
+                                        </div>
+                                        </div>
+                                
 
                                 <!-- Total Denda -->
                                 {{-- <div class="form-group">
@@ -121,9 +147,11 @@
                                 </div> --}}
 
                                 <!-- Total Harga + Denda -->
+                                <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Total Harga + Denda</label>
                                     <input type="text" id="total_harga_denda" class="form-control" readonly>
+                                </div>
                                 </div>
 
                             </div>
@@ -169,7 +197,7 @@
     });
 
 function validate() {
-    let user = $('#user_id').val() || false
+    let user = $('#id').val() || false
     let penyewa = $('#penyewa_id').val() || false
     let mobil = $('#mobil_id').val() || false
     let sewa = $('#sewa').val() || false

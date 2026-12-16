@@ -42,8 +42,8 @@
             <th>Nama User</th>
         </tr> 
     </thead> 
-    <tbody>
-        @foreach ($cetak as $row)
+    <tbody> 
+        @foreach ($cetak as $row) 
         <tr> 
             <td> {{ $loop->iteration }} </td> 
             <td> {{$row->penyewa->nama ?? 'Tidak tersedia' }}</td> 
@@ -62,23 +62,12 @@
                 $diffInDays = $sewaDate->diffInDays($kembaliDate);
                 $totalHarga = $row->harga * $diffInDays;
             @endphp
-            <td> Rp. {{ number_format($totalHarga, 0, ',', '.') }} / Hari </td>
+            <td> Rp. {{ number_format($totalHarga, 0, ',', '.') }} </td>
 
-            {{-- Denda --}}
-            @php
-                $today = \Carbon\Carbon::now();
-                $lateDays = $kembaliDate->diffInDays($today, false); // false to get negative value for early return
-                $dendaPerHari = 50000; // Misalnya denda Rp 50.000 per hari
-                $totalDenda = 0;
-
-                if ($lateDays > 0) {
-                    $totalDenda = $lateDays * $dendaPerHari;
-                }
-            @endphp
-            <td> Rp. {{ number_format($totalDenda, 0, ',', '.') }} </td>
+            <td> Rp. {{ number_format($row->total_denda, 0, ',', '.') }} </td>
 
             {{-- Total Harga + Denda --}}
-            <td> Rp. {{ number_format($totalHarga + $totalDenda, 0, ',', '.') }} </td>
+            <td> Rp. {{ number_format($totalHarga + $row->total_denda, 0, ',', '.') }} </td>
             <td> {{$row->user->nama ?? 'Tidak tersedia'}} </td>
         @endforeach 
     </tbody>

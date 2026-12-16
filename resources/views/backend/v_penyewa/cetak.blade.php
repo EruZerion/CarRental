@@ -40,6 +40,7 @@
             <th>Alamat</th>
             <th>Status</th>
             <th>No Identitas</th>
+            <th>Foto Identitas</th>
         </tr>
     </thead>  
 <tbody>
@@ -60,6 +61,9 @@
         @endif
     </td>
     <td> {{ $row->nomor_identitas }}</td>
+    <td> <!-- Menampilkan Foto identitas -->
+        <img src="{{ asset('storage/img-foto/' . $row->foto) }}" alt="Foto identitas" width="100" height="auto">
+    </td>
     @endforeach 
 </tbody>
 </table>    

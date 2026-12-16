@@ -1,18 +1,18 @@
-@extends('backend.v_layouts.app')
+@extends('backend.v_layouts.kai')
 @section('content')
 <!-- contentAwal -->
 <div class="container-fluid">
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <form action="{{ route('backend.user.update', $edit->user_id) }}" method="post" enctype="multipart/form-data">
+                <form action="{{ route('backend.user.update', $edit->id) }}" method="post" enctype="multipart/form-data">
                     @method('put')
                     @csrf
 
                     <div class="card-body">
                         <h4 class="card-title"> {{$judul}} </h4>
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Foto</label>
                                     {{-- view image --}}
@@ -30,7 +30,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="col-md-8">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label>Hak Ases</label>
                                     <select name="role" class="form-control @error('role') is-invalid @enderror">

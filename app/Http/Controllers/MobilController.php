@@ -44,6 +44,7 @@ class MobilController extends Controller
             'merk_id' => 'required|exists:merk,merk_id',  
             'jenis_mobil' => 'required|max:255|unique:mobil', 
             'total_denda' => 'required', 
+            'detail' => 'required',
             'harga' => 'required', 
             'nopolisi' => 'required', 
             'foto' => 'required|image|mimes:jpeg,jpg,png,gif|file|max:1024', 
@@ -172,6 +173,7 @@ class MobilController extends Controller
             'jenis_mobil' => 'required|max:255|unique:mobil,jenis_mobil,' . $id. ',mobil_id', 
             'merk_id' => 'required',
             'status' => 'required',
+            'detail' => 'required',
             'total_denda' => 'required',
             'harga' => 'required',
             'nopolisi' => 'required',
@@ -297,7 +299,7 @@ class MobilController extends Controller
      public function formMobil() 
      { 
          return view('backend.v_mobil.form', [ 
-             'judul' => 'Laporan Data Mobil', 
+             'judul' => 'Laporan Data Jenis Mobil', 
          ]); 
      } 
   
@@ -320,10 +322,35 @@ class MobilController extends Controller
 
      $mobil = $query->get(); 
      return view('backend.v_mobil.cetak', [ 
-         'judul' => 'Laporan Mobil', 
+         'judul' => 'Laporan Jenis Mobil', 
          'tanggalAwal' => $tanggalAwal, 
          'tanggalAkhir' => $tanggalAkhir, 
          'cetak' => $mobil 
      ]); 
     }  
+
+    //detail produk frontend
+     public function detail($id) 
+    { 
+        $fotoMobilTambahan = FotoMobil::where('mobil_id', $id)->get(); 
+        $detail = Mobil::findOrFail($id); 
+        $merk = Merk::orderBy('merk_mobil', 'desc')->get(); 
+        return view('v_mobil.detail', [ 
+            'judul' => 'Detail Mobil', 
+            'merk' => $merk, 
+            'row' => $detail, 
+            'fotoMobilTambahan' => $fotoMobilTambahan 
+        ]); 
+    } 
+
+     public function mobilAll() 
+    { 
+        $merk = Merk::orderBy('merk_mobil', 'desc')->get(); 
+        $mobil = Mobil::where('status', 1)->orderBy('updated_at', 'desc')->paginate(6); 
+        return view('v_mobil.index', [ 
+            'judul' => 'Semua Mobil', 
+            'merk' => $merk, 
+            'mobil' => $mobil, 
+        ]); 
+    } 
 }

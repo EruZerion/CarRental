@@ -16,7 +16,7 @@ class Mobil extends Model
     {
         return $this->belongsTo(Merk::class, 'merk_id', 'merk_id');
     }
-    protected $fillable = ['merk_id', 'jenis_mobil', 'nopolisi', 'harga', 'total_denda', 'foto', 'user_id', 'status'];
+    protected $fillable = ['merk_id', 'jenis_mobil','detail', 'nopolisi', 'harga', 'total_denda', 'foto', 'user_id', 'status'];
     
  
     public function user() 

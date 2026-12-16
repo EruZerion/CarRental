@@ -12,23 +12,21 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    protected $primaryKey = 'user_id'; // Nama primary key
-    public $incrementing = true; // Autoincrement
-    protected $keyType = 'int'; // Tipe data primary key
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
+    
     protected $table = "user";
     protected $fillable = [
-    'nama',
-    'email',
-    'role',
-    'status',
-    'password',
-    'hp',
-    'foto',
+        'nama',
+        'email',
+        'role',
+        'status',
+        'password',
+        'hp',
+        'foto',
     ];
 
     /**
@@ -48,6 +46,12 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'password' => 'hashed',
     ];
+
+    public function customer()
+    {
+        return $this->hasOne(Customer::class);
+    }
+
 }
+

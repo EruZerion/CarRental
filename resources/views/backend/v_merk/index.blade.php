@@ -1,17 +1,16 @@
-@extends('backend.v_layouts.app') 
+@extends('backend.v_layouts.kai') 
 @section('content') 
 <!-- contentAwal --> 
  
 <div class="row"> 
- 
-    <div class="col-12"> 
-        <a href="{{ route('backend.merk.create') }}"> 
-            <button type="button" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah Merk </button> 
-        </a>
-        <p></p>
         <div class="card"> 
             <div class="card-body"> 
                 <h5 class="card-title"> {{$judul}} </h5> 
+                <div class="col-12"> 
+                    <a href="{{ route('backend.merk.create') }}"> 
+                        <button type="button" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah Merk </button> 
+                    </a>
+                    <p></p>
                 <div class="table-responsive"> 
                     <table id="zero_config" class="table table-striped table-bordered"> 
                         <thead> 
@@ -28,7 +27,7 @@
                                 <td> {{$row->merk_mobil}} </td> 
                                 <td> 
                                     <a href="{{ route('backend.merk.edit', $row->merk_id) }}" title="Ubah Data"> 
-                                        <button type="button" class="btn btn-cyan btn-sm"><i class="far fa-edit"></i> Ubah</button> 
+                                        <button type="button" class="btn btn-primary btn-sm mb-1"><i class="far fa-edit"></i> Ubah</button> 
                                     </a> 
                                     <form method="POST" action="{{ route('backend.merk.destroy', $row->merk_id) }}" style="display: inline-block;">
                                         @method('DELETE')
