@@ -4626,6 +4626,7 @@ input[type="submit"].btn-block {
     border-bottom-left-radius: 0px;
 }
 .card-body {
+    margin-top: 50px;
     -webkit-box-flex: 1;
     -ms-flex: 1 1 auto;
     flex: 1 1 auto;
@@ -8977,12 +8978,20 @@ button.bg-purple:hover {
     margin-bottom: 10px;
 }
 .row {
+    /* display: flex; */
+    /* justify-content: center; 
+    align-items: center; Untuk menengahkan secara vertikal */
+    /* gap: 10px; 
+    flex-wrap: wrap; 
+    margin-top: 20px;  */
+
+    display: -webkit-box;
+    display: -ms-flexbox;
     display: flex;
-    justify-content: center; /* Untuk menengahkan secara horizontal */
-    align-items: center; /* Untuk menengahkan secara vertikal */
-    gap: 10px; /* Memberikan jarak antar ikon */
-    flex-wrap: wrap; /* Agar ikon tetap rapi jika ruang tidak cukup */
-    margin-top: 20px; /* Opsional, untuk memberikan jarak dari elemen sebelumnya */
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -10px;
+    margin-left: -10px;
 }
 /* .calendar {
     width: 300px;
@@ -10152,7 +10161,7 @@ ul.list-style-none li a:hover {
 }
 .topbar .nav-toggler,
 .topbar .topbartoggler {
-    color: #fff;
+    color: #76747e;
     padding: 0 15px;
 }
 #navbarSupportedContent {
@@ -14128,10 +14137,16 @@ label {
 #choices input {
     margin-left: 15px;
 }
+.gambar-login {
+    display: flex;
+}
 .auth-wrapper {
+    display: flex;
     min-height: 100vh;
     position: relative;
     background-color: #f5f7f8;
+    /* background-image: url("public/image/mobil.png"); */
+    /* margin: opx 70px 0px 0px; */
 }
 .auth-wrapper .auth-box {
     background: #fff;
@@ -14140,6 +14155,7 @@ label {
     width: 90%;
     margin: 10% 0;
     background-color: #034499; */
+    margin-right: 40px;
     height: 534px;
     width: 486px;
     padding: 34px 40px 30px 40px;

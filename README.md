@@ -1,66 +1,108 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CarRental
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Aplikasi manajemen rental mobil** berbasis Laravel 10 untuk admin: kelola armada, penyewa,
+transaksi penyewaan, pelanggan, hingga pembayaran online.
 
-## About Laravel
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?logo=php&logoColor=white)](composer.json)
+[![Laravel](https://img.shields.io/badge/Laravel-10.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
+[![MySQL](https://img.shields.io/badge/MySQL-supported-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com)
+[![Midtrans](https://img.shields.io/badge/payment-Midtrans-0A2540)](https://midtrans.com)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tentang
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+CarRental adalah aplikasi backend admin untuk usaha rental mobil. Admin dapat mencatat merk dan
+unit mobil beserta fotonya, mendata penyewa, membuat transaksi penyewaan, mengelola pelanggan,
+serta mencetak laporan. Pembayaran dapat diproses lewat **Midtrans Snap**, dan login tersedia
+dengan akun biasa maupun **Google OAuth**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur
 
-## Learning Laravel
+| Modul | Kemampuan |
+| --- | --- |
+| **Merk** | CRUD merk kendaraan |
+| **Mobil** | CRUD unit mobil + unggah foto |
+| **Penyewa** | CRUD data penyewa + foto identitas |
+| **Penyewaan** | Transaksi sewa, status, dan pembayaran Midtrans Snap |
+| **Customer** | Data pelanggan |
+| **User** | Manajemen akun admin |
+| **Laporan** | Form & cetak laporan user, merk, mobil, penyewa, penyewaan |
+| **Autentikasi** | Login admin + Google OAuth (Laravel Socialite) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- PHP 8.1+ · Laravel 10
+- MySQL/MariaDB
+- Blade · Tailwind CSS · Vite
+- Midtrans PHP SDK · Laravel Socialite
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Instalasi
 
-## Laravel Sponsors
+```bash
+composer install
+npm install
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+Atur database dan layanan di `.env`, lalu:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+```bash
+php artisan migrate
+php artisan storage:link     # untuk foto mobil & penyewa
+npm run build
 
-## Contributing
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka <http://127.0.0.1:8000>, login lewat `/backend/login`.
 
-## Code of Conduct
+### Variabel lingkungan penting
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Variabel | Fungsi |
+| --- | --- |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Koneksi database |
+| `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_MERCHANT_ID` | Pembayaran Midtrans |
+| `MIDTRANS_IS_PRODUCTION`, `MIDTRANS_IS_SANITIZED`, `MIDTRANS_IS_3DS` | Mode Midtrans |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URL` | Login Google |
 
-## Security Vulnerabilities
+Semua kunci di atas dikelola lewat `.env` (tidak pernah ditulis di kode).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Struktur Proyek
 
-## License
+```
+app/
+├── Http/Controllers/
+│   ├── BerandaController.php
+│   ├── CustomerController.php
+│   ├── LoginController.php
+│   ├── MerkController.php
+│   ├── MobilController.php
+│   ├── PenyewaController.php
+│   ├── PenyewaanController.php
+│   └── UserController.php
+└── Models/
+    ├── Customer.php   ├── FotoMobil.php   ├── FotoPenyewa.php
+    ├── Merk.php       ├── Mobil.php       ├── Penyewa.php
+    ├── Penyewaan.php  └── User.php
+database/migrations/     # skema lengkap (merk, mobil, penyewa, penyewaan, ...)
+resources/views/         # backend, v_mobil, v_penyewaan, v_customer, v_layouts
+routes/web.php
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Pengujian
+
+```bash
+php artisan test
+# atau
+vendor/bin/phpunit
+```
+
+## Kontribusi
+
+Lihat [CONTRIBUTING.md](CONTRIBUTING.md). Untuk masalah keamanan, ikuti [SECURITY.md](SECURITY.md).
+
+## Lisensi
+
+[MIT](LICENSE) © 2026 Muhammad Arfan Jordan Nalole
