@@ -125,7 +125,7 @@
               <h1>Perjalanan Nyaman <span>Pilihan</span> Mobil Ditangan Anda</h1>
               <p>Kami menyediakan salah satu layanan terbaik di pasaran, kami adalah salah satu tujuan utama Anda untuk penyewaan mobil.</p>
               <div class="hero-cta">
-                <a href="{{ route('sewa.create', ['mobil_id' => $row->mobil_id]) }}" class="btn btn-shop">Sewa Sekarang <i class="bi bi-arrow-right"></i></a>
+                <a href="{{ isset($row) ? route('sewa.create', ['mobil_id' => $row->mobil_id]) : route('mobil.all') }}" class="btn btn-shop">Sewa Sekarang <i class="bi bi-arrow-right"></i></a>
                 <a href="{{ route('mobil.all') }}" class="btn btn-collection">Lihat Mobil</a>
               </div>
             </div>
